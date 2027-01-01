@@ -20,7 +20,7 @@ pipeline {
 
         stage('Connect to EC2') {
             steps {
-                sshagent(credentials: ['ec2-ssh-key']) {
+                sshagent(credentials: ['ec2user-key']) {
                     sh '''
                         ssh -o StrictHostKeyChecking=accept-new \
                         ec2-user@$EC2_HOST \
@@ -32,7 +32,7 @@ pipeline {
 
         stage('Deploy Application') {
             steps {
-                sshagent(credentials: ['ec2-ssh-key']) {
+                sshagent(credentials: ['ec2user-key']) {
                     sh '''
                         ssh -o StrictHostKeyChecking=accept-new \
                         ec2-user@$EC2_HOST \
